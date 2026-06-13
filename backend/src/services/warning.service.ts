@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { ConstructionNode } from '../models/constructionNode.entity';
 import { BudgetItem } from '../models/budgetItem.entity';
 import { MaterialItem } from '../models/materialItem.entity';
+import { PurchaseStatus } from '../types/enums';
 import { WarningItem, RiskLevel } from '../types/warning';
 
 const riskOrder: Record<RiskLevel, number> = { High: 0, Medium: 1, Low: 2 };
@@ -53,13 +54,15 @@ export class WarningService {
       }
     }
 
-    const orderedMaterials = await this.materialRepo.find({ where: { purchaseStatus: 'Ordered' }, relations: ['project'] });
+    const orderedMaterials = await this.materialRepo.find({
+      where: { purchaseStatus: PurchaseStatus.Ordered as PurchaseStatus },
+      relations: ['project']
+    });
     for (const mat of orderedMaterials) {
-      const riskLevel = 'Medium' as RiskLevel;
       warnings.push({
         id: `material-${mat.id}`,
         category: 'MaterialNotReceived',
-        riskLevel,
+        riskLevel: 'Medium',
         title: `材料未签收：${mat.name}`,
         detail: `${mat.brand} ${mat.spec}，数量 ${mat.quantity}${mat.unit}，供应商：${mat.supplier}`,
         relatedId: mat.id,
