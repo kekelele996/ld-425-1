@@ -22,6 +22,7 @@ function Shell() {
           selectedKeys={[location.pathname]}
           items={[
             { key: '/dashboard', label: <Link to="/dashboard">项目总览</Link> },
+            { key: '/warnings', label: <Link to="/warnings">预警中心</Link> },
             { key: '/designs', label: <Link to="/designs">设计管理</Link> },
             { key: '/materials', label: <Link to="/materials">材料管理</Link> },
             { key: '/construction', label: <Link to="/construction">施工进度</Link> },

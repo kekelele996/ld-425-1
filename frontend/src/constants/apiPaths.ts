@@ -3,5 +3,6 @@ export const apiPaths = {
   designs: '/designs',
   materials: '/materials',
   budgets: '/budgets',
-  construction: '/construction'
+  construction: '/construction',
+  warnings: '/warnings'
 };

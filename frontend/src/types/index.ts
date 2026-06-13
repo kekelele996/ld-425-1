@@ -4,3 +4,4 @@ export * from './design';
 export * from './enums';
 export * from './material';
 export * from './project';
+export * from './warning';
